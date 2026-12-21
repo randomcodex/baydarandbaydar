@@ -4,13 +4,9 @@ import { IGM as IGMComponent } from '@/components/IGM'
 export const IGM = () => {
   usePageMetadata({
     title: 'Istituto Grandi Marchi | Baydar & Baydar',
-    description: 'At Baydar & Baydar, we embrace the spirit of Istituto Grandi Marchi—united in our devotion to heritage, craftsmanship, and the timeless poetry of Italian wine.',
-    keywords: 'Istituto Grandi Marchi, Italian wine heritage, premium wine craftsmanship, Baydar & Baydar IGM, Italian wine tradition',
+    description:
+      ' At Baydar & Baydar, we embrace the values of Istituto Grandi Marchi: a respect for regional authenticity, family stewardship, and long-term dedication to Italian wine culture.',
   })
 
-  return (
-    <IGMComponent
-      containerId="igm-container"
-    />
-  )
+  return <IGMComponent containerId='igm-container' />
 }

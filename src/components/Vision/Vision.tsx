@@ -94,15 +94,12 @@ export const Vision = ({
                       </span>
                     </motion.h2>
                     <motion.p className='vision__intro' variants={itemVariants}>
-                      At <strong>Baydar &amp; Baydar</strong>, we believe that great wine is not
-                      merely produced — it is understood, positioned, and shared with respect. Our
-                      mission is to identify and represent Italy’s most distinctive wineries,
-                      estates shaped by land, legacy, and the quiet mastery of dedicated producers.
-                      We work alongside independent wineries whose focus is not scale, but purity
-                      and depth: limited-production estates rooted in history and terroir,
-                      expressing the identity of their region. Each winery within our portfolio is
-                      selected through thoughtful evaluation, with a focus on long-term
-                      representation and international relevance.
+                      <strong>Baydar &amp; Baydar</strong> is dedicated to the wines of Italy and
+                      the estates behind them. We work with independent wineries and historic family
+                      estates, each with its own identity, regional character and approach to
+                      winemaking. Through direct relationships with producers, we seek to understand
+                      the history and work behind each estate and introduce its wines to
+                      international markets.
                     </motion.p>
                   </motion.div>
 
@@ -116,19 +113,17 @@ export const Vision = ({
                     >
                       <h3 className='vision__section-title'>
                         <span className='vision__section-title-text'>
-                          A Journey Through Italy
+                          Across Italy’s Regions
                           <span className='vision__section-title-underline'></span>
                         </span>
                       </h3>
                       <p className='vision__section-text'>
-                        Our portfolio reflects the diversity of Italy’s twenty wine regions, from
-                        the sunlit coasts of the south to the alpine landscapes of the north. Each
-                        estate is defined by its geography, climate, and generations of accumulated
-                        knowledge, resulting in wines that speak clearly of their origin. From
-                        historic regions shaped by ancient trade routes to lesser-known areas
-                        preserving indigenous varieties, the wineries we represent embody Italy’s
-                        extraordinary viticultural heritage. Together, they form a landscape of
-                        expression where tradition, place, and individual vision remain inseparable.
+                        From southern coastlines to northern alpine slopes, estates we represent
+                        span Italy’s twenty wine regions. Spending time in these territories shows
+                        how deeply each estate is shaped by its own soil, elevation, and local
+                        climate, and by generations of people who know how to read them. Whether
+                        from historic appellations or emerging corners of the country, every winery
+                        we represent carries a clear imprint of where it was grown.
                       </p>
                     </motion.div>
 
@@ -141,15 +136,17 @@ export const Vision = ({
                     >
                       <h3 className='vision__section-title'>
                         <span className='vision__section-title-text'>
-                          Artisans, Not Factories
+                          Family & Craft
                           <span className='vision__section-title-underline'></span>
                         </span>
                       </h3>
                       <p className='vision__section-text'>
-                        We partner exclusively with visionary producers—reclusive oenologists,
-                        multigenerational family estates, and world-renowned names. Regardless of
-                        scale, what unites them is a shared philosophy: respect for nature,
-                        excellence in craft, and a passion for storytelling through wine.
+                        The character of a winery is shaped by the people behind it. In many parts
+                        of Italy, winemaking traditions have been passed from one generation to the
+                        next, with families maintaining a close connection to their vineyards and
+                        region. Elsewhere, individual producers are developing their own approaches
+                        while working within the traditions of their territory. Each brings a
+                        different history and perspective to the wines they make.
                       </p>
                     </motion.div>
 
@@ -179,10 +176,12 @@ export const Vision = ({
                           </span>
                         </h3>
                         <p className='vision__section-text'>
-                          At Baydar &amp; Baydar, we believe wine is more than a beverage—it is an
-                          art form. Like Caravaggio's <em>Bacchus</em>, each bottle holds a mirror
-                          to beauty, indulgence, and history. These are vessels of cultural memory,
-                          infused with myth, artistry, and centuries of enological wisdom.
+                          Wine has long been part of Italy’s cultural and social history. Its
+                          presence is reflected in the landscape, local traditions, art and the
+                          rituals of the table. Caravaggio’s Bacchus is one expression of this
+                          enduring relationship between wine and Italian culture. Beyond its place
+                          in everyday life, wine remains closely connected to the history, identity
+                          and traditions of the regions where it is made.
                         </p>
                       </motion.div>
 
@@ -192,15 +191,16 @@ export const Vision = ({
                       >
                         <h3 className='vision__section-title'>
                           <span className='vision__section-title-text'>
-                            Serving the Refined
+                            At the Table
                             <span className='vision__section-title-underline'></span>
                           </span>
                         </h3>
                         <p className='vision__section-text'>
-                          Our work is dedicated to professional partners within the premium on-trade
-                          and specialist trade. We collaborate with luxury hotels, fine dining
-                          establishments, and hospitality groups that value provenance, consistency,
-                          and long-term collaboration.
+                          We work alongside professionals in the specialist trade and hospitality,
+                          including hotels, restaurants, and dining groups that value provenance,
+                          consistency, and trust. Our focus is on steady, lasting collaboration,
+                          connecting each estate with partners who understand where the wine comes
+                          from.
                         </p>
                       </motion.div>
                     </motion.div>
@@ -214,15 +214,17 @@ export const Vision = ({
                     >
                       <h3 className='vision__section-title'>
                         <span className='vision__section-title-text'>
-                          Excellence with Every Vintage
+                          From One Harvest to the Next
                           <span className='vision__section-title-underline'></span>
                         </span>
                       </h3>
                       <p className='vision__section-text'>
-                        With every winery we represent, we commit to clarity of identity,
-                        consistency of quality, and respect for origin. Our role is to ensure that
-                        each estate’s philosophy is preserved as it enters new markets, maintaining
-                        integrity across borders and vintages alike.
+                        As our relationships grow, we gain a deeper understanding of what defines
+                        each estate and how its identity is expressed from one harvest to the next.
+                        Each harvest brings its own characteristics, while the origins and character
+                        of the estate remain central. As these wines reach new markets, our role is
+                        to preserve that identity and represent each producer faithfully, keeping
+                        the character of their work clear across borders and over time.
                       </p>
                     </motion.div>
                   </motion.div>
