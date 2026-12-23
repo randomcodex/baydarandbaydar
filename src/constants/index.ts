@@ -196,7 +196,7 @@ export const CSS_TRANSITIONS = {
 
 export const VALIDATION = {
   EMAIL_PATTERN: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-  PHONE_PATTERN: /^\+?[\d\s\-\(\)]+$/,
+  PHONE_PATTERN: /^\+?[\d\s()-]+$/,
 } as const;
 
 export const ERROR_CODES = {

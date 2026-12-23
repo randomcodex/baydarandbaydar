@@ -1,50 +1,38 @@
-@use 'sass:math';
-@use 'sass:meta';
+@use "sass:math";
+@use "sass:meta";
 
 @mixin mobile-only {
-  @media (max-width: #{var(--breakpoint-sm) - 1px}) {
+  @media (max-width: 639px) {
     @content;
   }
 }
 
 @mixin tablet-up {
-  @media (min-width: #{var(--breakpoint-sm)}) {
+  @media (min-width: 640px) {
     @content;
   }
 }
 
 @mixin tablet-only {
-  @media (min-width: #{var(--breakpoint-sm)}) and (max-width: #{var(--breakpoint-md) - 1px}) {
-    @content;
-  }
-}
-
-@mixin desktop-up {
-  @media (min-width: #{var(--breakpoint-md)}) {
+  @media (min-width: 640px) and (max-width: 767px) {
     @content;
   }
 }
 
 @mixin desktop-only {
-  @media (min-width: #{var(--breakpoint-md)}) and (max-width: #{var(--breakpoint-lg) - 1px}) {
+  @media (min-width: 768px) and (max-width: 1023px) {
     @content;
   }
 }
 
 @mixin large-up {
-  @media (min-width: #{var(--breakpoint-lg)}) {
+  @media (min-width: 1024px) {
     @content;
   }
 }
 
-@mixin xl-up {
-  @media (min-width: #{var(--breakpoint-xl)}) {
-    @content;
-  }
-}
-
-@mixin xxl-up {
-  @media (min-width: #{var(--breakpoint-2xl)}) {
+@mixin below-lg {
+  @media (max-width: 1023px) {
     @content;
   }
 }
@@ -74,13 +62,13 @@
 }
 
 @mixin hide-below-lg {
-  @media (max-width: 1023px) {
+  @include below-lg {
     display: none !important;
   }
 }
 
 @mixin show-below-lg {
-  @media (max-width: 1023px) {
+  @include below-lg {
     display: block !important;
   }
   @media (min-width: 1024px) {
@@ -109,13 +97,6 @@
   color: #111;
 }
 
-@mixin heading-secondary {
-  font-family: var(--font-family-secondary);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--line-height-snug);
-  letter-spacing: var(--letter-spacing-normal);
-}
-
 @mixin body-text {
   font-family: var(--font-family-secondary);
   font-weight: var(--font-weight-normal);
@@ -124,92 +105,51 @@
   max-width: var(--max-reading-width);
 }
 
-@mixin small-text {
+@mixin page-image-backdrop {
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.02);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(0.5px);
+    pointer-events: none;
+  }
+}
+
+@mixin small-text($font-size: var(--font-size-sm)) {
   font-family: var(--font-family-secondary);
-  font-size: var(--font-size-sm);
+  font-size: $font-size;
   font-weight: var(--font-weight-normal);
   line-height: var(--line-height-normal);
   letter-spacing: var(--letter-spacing-normal);
 }
 
-@mixin font-smoothing {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
-  font-variant-ligatures: common-ligatures;
-  font-kerning: auto;
-}
-
 @mixin fluid-typography($min-size: 1rem, $max-size: 1.2rem, $min-width: 320px, $max-width: 1200px) {
-  font-size: clamp(#{$min-size}, #{$min-size} + (#{strip-unit($max-size)} - #{strip-unit($min-size)}) * ((100vw - #{$min-width}) / (#{strip-unit($max-width)} - #{strip-unit($min-width)})), #{$max-size});
-}
-
-@mixin text-fade-in($delay: 0s, $duration: 0.6s) {
-  animation: textFadeIn #{$duration} ease-out #{$delay} forwards;
-  opacity: 0;
-  will-change: opacity, transform;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@mixin serif-enhanced {
-  font-family: var(--font-family-primary);
-  @include font-smoothing;
-  letter-spacing: var(--letter-spacing-normal);
-  line-height: var(--line-height-relaxed);
-
-  transform: translateZ(0);
-  backface-visibility: hidden;
-
-  will-change: auto;
-}
-
-@mixin reading-optimized {
-  max-width: var(--max-reading-width);
-  line-height: var(--line-height-relaxed);
-  letter-spacing: var(--letter-spacing-normal);
-  @include font-smoothing;
-
-  color: #1a1a1a;
-
-  @media (prefers-color-scheme: dark) {
-    color: var(--secondary-color);
-    font-weight: calc(var(--font-weight-normal) - 50);
-  }
+  font-size: clamp(
+    #{$min-size},
+    #{$min-size} + (#{strip-unit($max-size)} - #{strip-unit($min-size)}) *
+      ((100vw - #{$min-width}) / (#{strip-unit($max-width)} - #{strip-unit($min-width)})),
+    #{$max-size}
+  );
 }
 
 @function strip-unit($number) {
-  @if meta.type-of($number) == 'number' and not math.is-unitless($number) {
+  @if meta.type-of($number) == "number" and not math.is-unitless($number) {
     @return math.div($number, $number * 0 + 1);
   }
   @return $number;
-}
-
-@mixin heading-text {
-  font-family: var(--font-primary);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
-  color: var(--text-primary);
 }
 
 @mixin container {
   width: 100%;
   max-width: var(--max-content-width);
   margin: 0 auto;
-  padding: 0 var(--container-padding-mobile);
-
-  @include tablet-up {
-    padding: 0 var(--container-padding-tablet);
-  }
-
-  @include large-up {
-    padding: 0 var(--container-padding-desktop);
-  }
+  padding: 0 var(--page-gutter);
 }
 
 @mixin flex-center {
@@ -218,59 +158,9 @@
   justify-content: center;
 }
 
-@mixin flex-between {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
 @mixin flex-column {
   display: flex;
   flex-direction: column;
-}
-
-@mixin flex-start {
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
-}
-
-@mixin flex-end {
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-}
-
-@mixin grid-auto-fit($min-width: 250px, $gap: var(--spacing-md)) {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax($min-width, 1fr));
-  gap: $gap;
-}
-
-@mixin grid-auto-fill($min-width: 250px, $gap: var(--spacing-md)) {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax($min-width, 1fr));
-  gap: $gap;
-}
-
-@mixin glass-effect {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-@mixin card-elevation($level: 1) {
-  @if $level == 1 {
-    box-shadow: var(--shadow-sm);
-  } @else if $level == 2 {
-    box-shadow: var(--shadow-md);
-  } @else if $level == 3 {
-    box-shadow: var(--shadow-lg);
-  } @else if $level == 4 {
-    box-shadow: var(--shadow-xl);
-  } @else if $level == 5 {
-    box-shadow: var(--shadow-2xl);
-  }
 }
 
 @mixin hover-lift {
@@ -325,79 +215,6 @@
   }
 }
 
-@mixin button-secondary {
-  @include button-base;
-  background-color: transparent;
-  color: var(--primary-color);
-  border: var(--border-width-medium) solid var(--primary-color);
-
-  &:hover:not(:disabled) {
-    background-color: var(--primary-color);
-    color: var(--white);
-  }
-}
-
-@mixin button-ghost {
-  @include button-base;
-  background-color: transparent;
-  color: var(--primary-color);
-
-  &:hover:not(:disabled) {
-    background-color: rgba(var(--primary-color), 0.1);
-  }
-}
-
-@mixin input-base {
-  width: 100%;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border: var(--border-width-thin) solid var(--secondary-color);
-  border-radius: var(--border-radius-md);
-  font-family: var(--font-family-secondary);
-  font-size: var(--font-size-base);
-  background-color: var(--primary-light);
-  color: var(--secondary-color);
-  transition: border-color var(--transition-fast);
-
-  &:focus {
-    outline: none;
-    border-color: var(--secondary-dark);
-  }
-
-  &::placeholder {
-    color: var(--medium-gray);
-  }
-
-  &:disabled {
-    background-color: var(--primary-dark);
-    cursor: not-allowed;
-    opacity: 0.6;
-  }
-}
-
-@mixin fade-in($duration: var(--transition-normal)) {
-  opacity: 0;
-  animation: fadeIn $duration ease forwards;
-}
-
-@keyframes fadeIn {
-  to {
-    opacity: 1;
-  }
-}
-
-@mixin slide-up($duration: var(--transition-normal)) {
-  transform: translateY(20px);
-  opacity: 0;
-  animation: slideUp $duration ease forwards;
-}
-
-@keyframes slideUp {
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
 @mixin sr-only {
   position: absolute;
   width: 1px;
@@ -421,38 +238,4 @@
   -webkit-line-clamp: $lines;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-
-@mixin apply-below-breakpoint($property, $value, $breakpoint: 1024px) {
-  @media (max-width: #{$breakpoint - 1}px) {
-    #{$property}: $value !important;
-  }
-}
-
-@mixin hide-below-breakpoint($breakpoint: var(--breakpoint-lg)) {
-  @if type-of($breakpoint) == 'string' and str-index($breakpoint, 'var(') != null {
-    @media (max-width: calc(#{$breakpoint} - 1px)) {
-      display: none !important;
-    }
-  } @else {
-    @include apply-below-breakpoint(display, none, $breakpoint);
-  }
-}
-
-@mixin show-above-breakpoint($breakpoint: var(--breakpoint-lg)) {
-  @if type-of($breakpoint) == 'string' and str-index($breakpoint, 'var(') != null {
-    display: none !important;
-    @media (min-width: #{$breakpoint}) {
-      display: block !important;
-    }
-  } @else {
-    display: none !important;
-    @media (min-width: #{$breakpoint}px) {
-      display: block !important;
-    }
-  }
-}
-
-@mixin hide-below-lg-old {
-  @include hide-below-breakpoint(1024);
 }

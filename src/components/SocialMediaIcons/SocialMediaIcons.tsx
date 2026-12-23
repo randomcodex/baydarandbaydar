@@ -1,3 +1,4 @@
+import { env } from '@config/env'
 import './SocialMediaIcons.scss'
 
 export interface SocialMediaIconsProps {
@@ -48,7 +49,7 @@ export const SocialMediaIcons = ({
         <img src="./assets/images/social/twittersvgrepo.svg" alt="Twitter" />
       </a>
       <a
-        href="https://wa.me/905338692852" 
+        href={env.COMPANY_WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
         className={`${baseClass}__link ${linkSizeClass}`.trim()}
@@ -66,7 +67,9 @@ export const SocialMediaIcons = ({
         <img src="./assets/images/social/linkedinsvgrepo.svg" alt="LinkedIn" />
       </a>
       <a
-        href="mailto:baydarandbaydar@gmail.com"
+        href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(env.COMPANY_EMAIL)}`}
+        target="_blank"
+        rel="noopener noreferrer"
         className={`${baseClass}__link ${linkSizeClass}`.trim()}
         aria-label="Email"
       >        <img src="./assets/images/social/emailsvgrepo.svg" alt="Email" />

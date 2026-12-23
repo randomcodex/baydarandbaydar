@@ -10,7 +10,6 @@ export type SizeVariant = 'sm' | 'md' | 'lg' | 'xl';
 export type ExtendedSizeVariant = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
-export type CardVariant = 'default' | 'wine' | 'feature' | 'outline' | 'elevated';
 export type FormVariant = 'default' | 'card' | 'inline';
 export type InputVariant = 'default' | 'filled' | 'outline';
 export type ModalVariant = 'default' | 'centered' | 'drawer';
@@ -52,6 +51,12 @@ export interface WithFullWidth {
   fullWidth?: boolean;
 }
 
+export interface ImageDescription {
+  subject: string;
+  location: string;
+  region: string;
+}
+
 export interface BaseComponentProps
   extends WithChildren,
           WithClassName,
@@ -78,18 +83,6 @@ export interface ModalHeaderProps extends WithChildren, WithClassName {
 
 export interface ModalFooterProps extends WithChildren, WithClassName {
   variant?: 'default' | 'center' | 'space-between';
-}
-
-export interface CardHeaderProps extends BaseComponentProps {}
-export interface CardBodyProps extends BaseComponentProps {}
-export interface CardFooterProps extends BaseComponentProps {}
-
-export interface CardImageProps extends WithClassName, BaseMotionProps {
-  src: string;
-  alt: string;
-  aspectRatio?: 'square' | 'video' | 'portrait' | 'landscape';
-  objectFit?: 'cover' | 'contain' | 'fill';
-  overlay?: ReactNode;
 }
 
 export interface ToastAction {
@@ -138,7 +131,7 @@ export interface PaginationProps {
 }
 
 export interface FilterState {
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 export interface WineRegion {
@@ -168,7 +161,7 @@ export interface Wine {
   featured?: boolean;
 }
 
-export interface ApiResponse<T = any> {
+export interface ApiResponse<T = unknown> {
   data: T;
   success: boolean;
   message?: string;
@@ -178,12 +171,12 @@ export interface ApiResponse<T = any> {
 export interface ApiError {
   message: string;
   code: number;
-  data?: any;
+  data?: unknown;
 }
 
 export type ClickHandler = () => void;
-export type ChangeHandler<T = any> = (value: T) => void;
-export type SubmitHandler = (data: any) => void | Promise<void>;
+export type ChangeHandler<T = unknown> = (value: T) => void;
+export type SubmitHandler = (data: unknown) => void | Promise<void>;
 
 export type PropsWithMotion<T> = T & BaseMotionProps;
 export type PropsWithSize<T> = T & { size?: SizeVariant };
@@ -260,7 +253,7 @@ export interface ValidationRule {
   minLength?: number;
   maxLength?: number;
   pattern?: RegExp;
-  custom?: (value: any) => boolean | string;
+  custom?: (value: unknown) => boolean | string;
 }
 
 export interface ValidationErrors {

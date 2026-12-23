@@ -2,16 +2,16 @@ import { usePageMetadata } from '@hooks/usePageMetadata'
 import { Portfolio as PortfolioComponent } from '@/components/Portfolio/Portfolio'
 
 export const Portfolio = () => {
+  const description =
+    'Profiles of the Italian estates we represent, and the regions, people, and cellar practices that shape their wines.'
+
   usePageMetadata({
-    title: 'Our Wineries | Baydar & Baydar',
-    description: 'Our portfolio of select Italian wineries represented across international wine markets.',
-    keywords: 'Italian wineries, wine partners, fine wine representation, winery portfolio, wine trade, Baydar & Baydar',
+    title: 'Estates & Origins | Baydar & Baydar',
+    description,
+    ogTitle: 'Estates & Origins | Baydar & Baydar',
+    ogDescription: description,
+    canonicalUrl: '/portfolio',
   })
 
-  return (
-    <PortfolioComponent
-      backgroundImage="./assets/images/portfolio/bgportfolio.webp"
-      containerId="portfolio-container"
-    />
-  )
+  return <PortfolioComponent />
 }

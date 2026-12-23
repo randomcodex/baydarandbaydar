@@ -1,5 +1,61 @@
 import { Variants } from 'framer-motion'
 
+export interface HeroRevealVariants {
+  container: Variants
+  item: Variants
+  words: Variants
+  word: Variants
+}
+
+export const getHeroRevealVariants = (reducedMotion: boolean): HeroRevealVariants => ({
+  container: {
+    hidden: { opacity: 1 },
+    visible: {
+      opacity: 1,
+      transition: {
+        delayChildren: reducedMotion ? 0 : 0.35,
+        staggerChildren: reducedMotion ? 0 : 1.45,
+      },
+    },
+  },
+  item: {
+    hidden: { opacity: reducedMotion ? 1 : 0, y: reducedMotion ? 0 : 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: reducedMotion ? 0 : 1.1,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    },
+  },
+  words: {
+    hidden: {},
+    visible: {
+      transition: {
+        delayChildren: reducedMotion ? 0 : 0.08,
+        staggerChildren: reducedMotion ? 0 : 0.11,
+      },
+    },
+  },
+  word: {
+    hidden: {
+      opacity: reducedMotion ? 1 : 0,
+      y: reducedMotion ? 0 : 36,
+      filter: reducedMotion ? 'blur(0px)' : 'blur(6px)',
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      filter: 'blur(0px)',
+      transition: {
+        duration: reducedMotion ? 0 : 1.15,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    },
+  },
+})
+
 export const heroSection: Variants = {
   initial: {
     opacity: 0,

@@ -27,8 +27,6 @@
       "@utils/*": ["./src/utils/*"],
       "@styles/*": ["./src/styles/*"],
       "@animations/*": ["./src/animations/*"],
-      "@store/*": ["./src/store/*"],
-      "@lib/*": ["./src/lib/*"],
       "@config/*": ["./src/config/*"],
       "@router/*": ["./src/router/*"],
       "@assets/*": ["./src/assets/*"]

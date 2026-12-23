@@ -7,7 +7,11 @@ interface GlowingDividerProps {
 
 const GlowingDivider: React.FC<GlowingDividerProps> = ({ delay = 0 }) => {
   return (
-    <div className="glowing-divider" style={{ animationDelay: `${delay * 0.05}s` }}>
+    <div
+      className="glowing-divider"
+      style={{ animationDelay: `${delay * 0.05}s` }}
+      aria-hidden="true"
+    >
       <div className="glowing-divider__wrapper">
         <div className="glowing-divider__line"></div>
       </div>

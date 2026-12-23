@@ -3,7 +3,7 @@ import '@/styles/main.scss'
 
 console.log('🚀 Simple main.tsx starting...')
 
-const SimpleApp = () => {
+export const SimpleApp = () => {
   return (
     <div style={{ 
       color: 'white', 

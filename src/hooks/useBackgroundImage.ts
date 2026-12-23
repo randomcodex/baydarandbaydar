@@ -77,7 +77,7 @@ export const useBackgroundImage = ({
         elementRef.current.style.backgroundPosition = backgroundPosition
       }
     }
-  }, [setupBackground, backgroundAttachment, handleScroll])
+  }, [setupBackground, backgroundAttachment, handleScroll, backgroundPosition])
 
   const resetBackground = useCallback(() => {
     isBackgroundLoadedRef.current = false
@@ -87,7 +87,7 @@ export const useBackgroundImage = ({
     if (elementRef.current) {
       elementRef.current.style.backgroundPosition = backgroundPosition
     }
-  }, [backgroundAttachment, handleScroll])
+  }, [backgroundAttachment, backgroundPosition, handleScroll])
 
   return { resetBackground }
 }

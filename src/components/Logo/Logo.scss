@@ -77,8 +77,6 @@
     image-rendering: auto;
     image-rendering: smooth;
     image-rendering: -webkit-optimize-contrast;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
 
     @media (hover: hover) and (pointer: fine) {
       .logo:hover & {

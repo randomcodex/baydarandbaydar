@@ -1,7 +1,7 @@
 .not-found {
   min-height: calc(100vh - var(--navbar-height, 80px));
   @include flex-center;
-  padding: var(--spacing-3xl) 0;
+  padding-block: var(--page-block-gutter);
   background-color: var(--primary-color);
   color: var(--secondary-color);
 

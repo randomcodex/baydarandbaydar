@@ -36,8 +36,7 @@
         "npm:vite-imagetools@9",
         "npm:vite-plugin-compression@~0.5.1",
         "npm:vite-plugin-pwa@~0.17.5",
-        "npm:vite@^5.0.8",
-        "npm:zustand@^4.4.7"
+        "npm:vite@^5.0.8"
       ]
     }
   }

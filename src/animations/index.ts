@@ -8,6 +8,7 @@ export {
   childVariants,
 } from './staggerChildren'
 export {
+  getHeroRevealVariants,
   heroSection,
   heroTitle,
   heroSubtitle,

@@ -4,14 +4,14 @@ export class ApiError extends Error {
   constructor(
     message: string,
     public status: number,
-    public data?: any,
+    public data?: unknown,
   ) {
     super(message)
     this.name = 'ApiError'
   }
 }
 
-export interface ApiResponse<T = any> {
+export interface ApiResponse<T = unknown> {
   data: T
   message?: string
   success: boolean
@@ -22,7 +22,7 @@ type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH'
 interface RequestOptions {
   method?: HttpMethod
   headers?: Record<string, string>
-  body?: any
+  body?: unknown
   timeout?: number
 }
 
@@ -31,7 +31,7 @@ const defaultHeaders = {
   Accept: 'application/json',
 }
 
-export const api = async <T = any>(
+export const api = async <T = unknown>(
   endpoint: string,
   options: RequestOptions = {},
 ): Promise<ApiResponse<T>> => {
@@ -61,12 +61,22 @@ export const api = async <T = any>(
 
     if (!response.ok) {
       let errorMessage = `HTTP ${response.status}: ${response.statusText}`
-      let errorData
+      let errorData: unknown
 
       try {
         errorData = await response.json()
-        errorMessage = errorData.message || errorMessage
-      } catch {
+        if (
+          typeof errorData === 'object' &&
+          errorData !== null &&
+          'message' in errorData &&
+          typeof errorData.message === 'string'
+        ) {
+          errorMessage = errorData.message
+        }
+      } catch (parseError) {
+        if (!(parseError instanceof SyntaxError)) {
+          throw parseError
+        }
       }
 
       throw new ApiError(errorMessage, response.status, errorData)
@@ -89,17 +99,29 @@ export const api = async <T = any>(
   }
 }
 
-export const apiGet = <T = any>(endpoint: string, headers?: Record<string, string>) =>
+export const apiGet = <T = unknown>(endpoint: string, headers?: Record<string, string>) =>
   api<T>(endpoint, { method: 'GET', headers })
 
-export const apiPost = <T = any>(endpoint: string, body?: any, headers?: Record<string, string>) =>
+export const apiPost = <T = unknown>(
+  endpoint: string,
+  body?: unknown,
+  headers?: Record<string, string>,
+) =>
   api<T>(endpoint, { method: 'POST', body, headers })
 
-export const apiPut = <T = any>(endpoint: string, body?: any, headers?: Record<string, string>) =>
+export const apiPut = <T = unknown>(
+  endpoint: string,
+  body?: unknown,
+  headers?: Record<string, string>,
+) =>
   api<T>(endpoint, { method: 'PUT', body, headers })
 
-export const apiDelete = <T = any>(endpoint: string, headers?: Record<string, string>) =>
+export const apiDelete = <T = unknown>(endpoint: string, headers?: Record<string, string>) =>
   api<T>(endpoint, { method: 'DELETE', headers })
 
-export const apiPatch = <T = any>(endpoint: string, body?: any, headers?: Record<string, string>) =>
+export const apiPatch = <T = unknown>(
+  endpoint: string,
+  body?: unknown,
+  headers?: Record<string, string>,
+) =>
   api<T>(endpoint, { method: 'PATCH', body, headers })

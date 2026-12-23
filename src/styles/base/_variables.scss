@@ -120,6 +120,8 @@
   --container-padding-mobile: var(--spacing-sm);
   --container-padding-tablet: var(--spacing-md);
   --container-padding-desktop: var(--spacing-lg);
+  --page-gutter: clamp(var(--spacing-2xl), 6vw, var(--spacing-5xl));
+  --page-block-gutter: clamp(var(--spacing-xl), 4vh, var(--spacing-3xl));
   --max-content-width: var(--container-2xl);
 
   --transition-fast: 150ms ease;
@@ -129,4 +131,10 @@
   --grid-gap: var(--spacing-md);
   --grid-gap-sm: var(--spacing-sm);
   --grid-gap-lg: var(--spacing-lg);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-gutter: var(--container-padding-desktop);
+  }
 }

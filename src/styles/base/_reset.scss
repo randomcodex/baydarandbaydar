@@ -6,25 +6,19 @@
   margin: 0;
   padding: 0;
 
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
-  font-variant-ligatures: common-ligatures;
-  font-kerning: auto;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  text-rendering: optimizeLegibility !important;
+  -webkit-font-feature-settings: "kern" 1, "liga" 1, "calt" 1 !important;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1 !important;
+  font-variant-ligatures: common-ligatures !important;
+  font-kerning: auto !important;
 }
 
 html {
   scroll-behavior: smooth;
   text-size-adjust: 100%;
   font-size: var(--font-size-fluid);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  font-kerning: auto;
-  font-variant-ligatures: common-ligatures;
-  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
-  font-display: swap;
 
   overflow-x: hidden;
   max-width: 100%;
@@ -40,13 +34,6 @@ body {
   background-color: var(--primary-color);
   min-height: 100vh;
   overflow-x: hidden;
-
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
-  font-variant-ligatures: common-ligatures;
-  font-kerning: auto;
   font-optical-sizing: auto;
 }
 
@@ -58,11 +45,6 @@ h5,
 h6 {
   @include heading-primary;
   margin-bottom: var(--spacing-md);
-  color: #111;
-  letter-spacing: var(--letter-spacing-wide);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
 }
 
 h1 {
@@ -119,7 +101,6 @@ h6 {
 
 p {
   margin-bottom: var(--spacing-md);
-  max-width: var(--max-reading-width);
   @include body-text;
 }
 
@@ -169,9 +150,6 @@ svg {
 button {
   font-family: inherit;
   cursor: pointer;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
 }
 
 input,
@@ -179,19 +157,6 @@ textarea,
 select {
   font-family: inherit;
   font-size: inherit;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-p,
-span,
-div,
-label,
-a {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
 }
 
 table {

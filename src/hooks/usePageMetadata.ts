@@ -9,7 +9,7 @@ interface PageMetadata {
   ogDescription?: string
   ogImage?: string
   canonicalUrl?: string
-  structuredData?: Record<string, any>
+  structuredData?: Record<string, unknown>
 }
 
 export const usePageMetadata = (metadata: PageMetadata) => {
@@ -47,6 +47,14 @@ export const usePageMetadata = (metadata: PageMetadata) => {
         document.head.appendChild(ogTitle)
       }
       ogTitle.setAttribute('content', metadata.ogTitle)
+
+      let twitterTitle = document.querySelector('meta[name="twitter:title"]')
+      if (!twitterTitle) {
+        twitterTitle = document.createElement('meta')
+        twitterTitle.setAttribute('name', 'twitter:title')
+        document.head.appendChild(twitterTitle)
+      }
+      twitterTitle.setAttribute('content', metadata.ogTitle)
     }
 
     if (metadata.ogDescription) {
@@ -57,6 +65,14 @@ export const usePageMetadata = (metadata: PageMetadata) => {
         document.head.appendChild(ogDescription)
       }
       ogDescription.setAttribute('content', metadata.ogDescription)
+
+      let twitterDescription = document.querySelector('meta[name="twitter:description"]')
+      if (!twitterDescription) {
+        twitterDescription = document.createElement('meta')
+        twitterDescription.setAttribute('name', 'twitter:description')
+        document.head.appendChild(twitterDescription)
+      }
+      twitterDescription.setAttribute('content', metadata.ogDescription)
     }
 
     if (metadata.ogImage) {
@@ -101,9 +117,6 @@ export const usePageMetadata = (metadata: PageMetadata) => {
       document.head.appendChild(script)
     }
 
-    return () => {
-
-    }
   }, [
     metadata.title,
     metadata.description,
@@ -112,7 +125,6 @@ export const usePageMetadata = (metadata: PageMetadata) => {
     metadata.ogDescription,
     metadata.ogImage,
     metadata.canonicalUrl,
-    metadata.structuredData,
-    env.FACEBOOK_APP_ID
+    metadata.structuredData
   ])
 }

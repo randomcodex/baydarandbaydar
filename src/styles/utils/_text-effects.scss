@@ -24,6 +24,130 @@
   }
 }
 
+@mixin illuminated-link {
+  @include small-text(var(--font-size-base));
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--spacing-xs);
+  color: var(--secondary-color);
+  text-decoration: none;
+  transition:
+    transform 0.3s ease,
+    translate 0.3s ease,
+    color 0.6s ease,
+    text-shadow 0.6s ease,
+    filter 0.6s ease;
+
+  &:link,
+  &:visited {
+    color: var(--secondary-color);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        translate: 0 -2px;
+        @include text-highlight(medium);
+      }
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 4px;
+  }
+
+  &:hover,
+  &:focus,
+  &:active {
+    text-decoration: none;
+  }
+
+  &:active {
+    @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+      transform: scale(0.95);
+    }
+  }
+}
+
+@mixin editorial-cta-link {
+  @include illuminated-link;
+  gap: var(--spacing-lg);
+  min-height: 2.75rem;
+  padding: var(--spacing-xs) 0;
+  letter-spacing: 0.02em;
+  transition:
+    transform 0.3s ease,
+    translate 0.3s ease,
+    color 0.6s ease,
+    text-shadow 0.6s ease,
+    filter 0.6s ease,
+    opacity 0.3s ease;
+
+  &::after {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    content: "";
+    transform: rotate(45deg);
+    transition: transform 0.3s ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    @media (prefers-reduced-motion: no-preference) {
+      &:hover::after {
+        transform: translateX(3px) rotate(45deg);
+      }
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &::after {
+      transition: none;
+    }
+  }
+}
+
+@keyframes editorial-title-word-wave {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -0.12em;
+  }
+}
+
+@mixin editorial-title-motion {
+  transition: translate 650ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover {
+      translate: 0 -2px;
+    }
+
+    &:hover .word-reveal__word {
+      animation: editorial-title-word-wave 1150ms cubic-bezier(0.4, 0, 0.2, 1) both;
+    }
+
+    @for $word from 2 through 12 {
+      &:hover .word-reveal__word:nth-of-type(#{$word}) {
+        animation-delay: #{($word - 1) * 70}ms;
+      }
+    }
+  }
+}
+
 .text-highlight {
   transition: color 0.3s ease, text-shadow 0.3s ease, filter 0.3s ease;
 
@@ -110,30 +234,5 @@
 
   &--strong:hover {
     @include text-highlight-primary(strong);
-  }
-}
-
-@mixin text-highlight-custom($color, $intensity: medium) {
-  @if $intensity == subtle {
-    color: color-mix(in srgb, #{$color} 80%, white 20%);
-    text-shadow:
-      0 0 0.125px color-mix(in srgb, #{$color} 85%, white 15%),
-      0 0 0.25px color-mix(in srgb, #{$color} 70%, white 30%),
-      0 0 0.5px color-mix(in srgb, #{$color} 50%, white 50%);
-    filter: brightness(1.05);
-  } @else if $intensity == medium {
-    color: color-mix(in srgb, #{$color} 60%, white 40%);
-    text-shadow:
-      0 0 0.25px color-mix(in srgb, #{$color} 70%, white 30%),
-      0 0 0.5px color-mix(in srgb, #{$color} 50%, white 50%),
-      0 0 1px color-mix(in srgb, #{$color} 30%, white 70%);
-    filter: brightness(1.1);
-  } @else if $intensity == strong {
-    color: color-mix(in srgb, #{$color} 40%, white 60%);
-    text-shadow:
-      0 0 0.5px color-mix(in srgb, #{$color} 60%, white 40%),
-      0 0 1px color-mix(in srgb, #{$color} 40%, white 60%),
-      0 0 2px color-mix(in srgb, #{$color} 20%, white 80%);
-    filter: brightness(1.2);
   }
 }

@@ -1,16 +1,12 @@
-import { motion } from 'framer-motion'
-import {
-  heroTitle,
-  heroSubtitle,
-  heroDescription,
-  heroButton,
-  heroTextContainer,
-} from '../../animations'
+import { motion, useReducedMotion } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import { getHeroRevealVariants } from '../../animations'
 import { Container } from '@ui/Container'
-import { Button } from '@ui/Button'
+import { WordRevealText } from '@ui/WordRevealText'
 import { useBackgroundImage } from '@hooks/useBackgroundImage'
+import { ImageDescriptionCaption } from '@components/ImageDescriptionCaption'
 import './Hero.scss'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 export interface HeroProps {
   title: string
@@ -21,10 +17,10 @@ export interface HeroProps {
   backgroundAvifSources?: string[]
   backgroundPlaceholder?: string
   containerId?: string
-  buttonText?: string
-  buttonVariant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'
-  buttonSize?: 'xs' | 'sm' | 'md' | 'lg'
-  onButtonClick?: () => void
+  action?: {
+    label: string
+    href: string
+  }
 }
 
 export const Hero = ({
@@ -36,12 +32,12 @@ export const Hero = ({
   backgroundAvifSources,
   backgroundPlaceholder,
   containerId = 'hero-container',
-  buttonText,
-  buttonVariant = 'secondary',
-  buttonSize = 'sm',
-  onButtonClick,
+  action,
 }: HeroProps) => {
   const [resolvedBg, setResolvedBg] = useState(backgroundPlaceholder || backgroundImage)
+  const reducedMotion = useReducedMotion() ?? false
+  const revealVariants = useMemo(() => getHeroRevealVariants(reducedMotion), [reducedMotion])
+  const { container, item, words, word } = revealVariants
 
   useEffect(() => {
     if (!backgroundSources || backgroundSources.length === 0) return
@@ -88,36 +84,43 @@ export const Hero = ({
       <Container className='hero__content'>
         <motion.div
           className='hero__text'
-          variants={heroTextContainer}
-          initial='initial'
-          animate='animate'
+          variants={container}
+          initial='hidden'
+          animate='visible'
         >
-          <motion.h1 variants={heroTitle} className='hero__title'>
-            {title}
+          <motion.h1 variants={item} className='hero__title'>
+            <WordRevealText text={title} containerVariants={words} wordVariants={word} />
           </motion.h1>
-          <motion.p variants={heroSubtitle} className='hero__subtitle'>
-            {subtitle}
+          <motion.p variants={item} className='hero__subtitle'>
+            <WordRevealText text={subtitle} containerVariants={words} wordVariants={word} />
           </motion.p>
           {description && (
-            <motion.p variants={heroDescription} className='hero__description'>
-              {description}
+            <motion.p variants={item} className='hero__description'>
+              <WordRevealText text={description} containerVariants={words} wordVariants={word} />
             </motion.p>
           )}{' '}
-          {buttonText && (
-            <motion.div variants={heroButton} className='hero__actions'>
-              <Button variant={buttonVariant} size={buttonSize} onClick={onButtonClick}>
-                {buttonText}
-              </Button>
+          {action && (
+            <motion.div variants={item} className='hero__actions'>
+              <Link className='hero__action-link' to={action.href}>
+                <WordRevealText
+                  text={action.label}
+                  containerVariants={words}
+                  wordVariants={word}
+                />
+              </Link>
             </motion.div>
           )}{' '}
         </motion.div>
       </Container>
 
-      <div className='hero__image-attribution' aria-label='Painting attribution'>
-        <span>Decadence of the Romans</span>
-        <span>Édouard Debat-Ponsan</span>
-        <span>Musée d'Orsay</span>
-      </div>
+      <ImageDescriptionCaption
+        description={{
+          subject: 'The Decadence of the Romans',
+          location: 'Édouard Debat-Ponsan',
+          region: 'Musée d’Orsay',
+        }}
+        italicSubject
+      />
     </section>
   )
 }

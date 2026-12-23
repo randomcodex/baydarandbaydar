@@ -34,7 +34,6 @@
 }
 
 .text-enhanced {
-  @include font-smoothing;
   letter-spacing: var(--letter-spacing-normal);
 }
 
@@ -48,7 +47,6 @@
 
 .text-serif-enhanced {
   font-family: var(--font-family-primary);
-  @include font-smoothing;
   letter-spacing: var(--letter-spacing-normal);
   line-height: var(--line-height-relaxed);
 
@@ -61,7 +59,6 @@
   font-weight: var(--font-weight-bold);
   letter-spacing: var(--letter-spacing-wide);
   line-height: var(--line-height-tight);
-  @include font-smoothing;
 }
 
 .text-responsive-sm {
@@ -78,19 +75,6 @@
 
 .text-responsive-xl {
   @include fluid-typography(1.25rem, 1.5rem);
-}
-
-.text-optimized {
-
-  will-change: auto;
-
-  image-rendering: -webkit-optimize-contrast;
-
-  -webkit-font-smoothing: subpixel-antialiased;
-
-  @supports (-webkit-font-smoothing: antialiased) {
-    -webkit-font-smoothing: antialiased;
-  }
 }
 
 @media (prefers-color-scheme: dark) {

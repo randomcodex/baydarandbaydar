@@ -42,19 +42,18 @@
     "framer-motion": "^10.18.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-router-dom": "^6.20.1",
+    "react-router-dom": "^7.18.8",
     "sass": "^1.69.5",
     "typescript": "^5.9.2",
-    "vite": "^5.0.8",
-    "zustand": "^4.4.7"
+    "vite": "^6.4.6"
   },
   "devDependencies": {
     "@size-limit/file": "^11.0.0",
     "@types/node": "^22.15.21",
     "@types/react": "^18.2.43",
     "@types/react-dom": "^18.2.17",
-    "@typescript-eslint/eslint-plugin": "^6.21.0",
-    "@typescript-eslint/parser": "^6.21.0",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
     "commitizen": "^4.3.1",
     "critical": "^6.0.0",
     "cz-conventional-changelog": "^3.3.0",
@@ -62,12 +61,12 @@
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.5",
     "prettier": "^3.1.1",
-    "rimraf": "^5.0.5",
+    "rimraf": "^6.1.6",
     "size-limit": "^11.0.0",
     "vite-bundle-analyzer": "^0.7.0",
     "vite-imagetools": "^9.0.0",
     "vite-plugin-compression": "^0.5.1",
-    "vite-plugin-pwa": "^0.17.5"
+    "vite-plugin-pwa": "^0.21.2"
   },
   "size-limit": [
     {

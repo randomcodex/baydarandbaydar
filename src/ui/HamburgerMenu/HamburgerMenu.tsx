@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation, NavLink } from 'react-router-dom';
-import GlowingDivider from '../GlowingDivider';
+import GlowingDivider from '@ui/GlowingDivider';
 import { menuVariants, itemVariants, dividerVariants } from '../../styles/menuAnimations';
 import './HamburgerMenu.scss';
 
@@ -17,9 +17,9 @@ export interface HamburgerMenuProps {
 
 const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ 
   menuItems = [
-    { label: 'Portfolio', to: '/portfolio' },
-    { label: 'Vision', to: '/vision' },
-    { label: 'IGM', to: '/igm' }
+    { label: 'Estates', to: '/portfolio' },
+    { label: 'Our Approach', to: '/vision' },
+    { label: 'Istituto Grandi Marchi', to: '/igm' }
   ]
 }) => {
   const [isOpen, setIsOpen] = useState(false);

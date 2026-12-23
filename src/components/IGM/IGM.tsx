@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
 import { Container } from '@ui/Container'
+import GlowingDivider from '@ui/GlowingDivider'
+import { WordRevealText } from '@ui/WordRevealText'
 import './IGM.scss'
 
 export interface IGMProps {
@@ -58,16 +60,19 @@ export const IGM = ({ className = '', containerId = 'igm-container' }: IGMProps)
           initial='hidden'
           animate='visible'
         >
-          <motion.div className='igm__divider igm__divider--top' variants={itemVariants} />
+          <motion.div className='igm__divider' variants={itemVariants}>
+            <GlowingDivider />
+          </motion.div>
 
           <motion.h1 className='igm__title' variants={itemVariants}>
-            Istituto Grandi Marchi
+            <WordRevealText text='Istituto Grandi Marchi' reveal />
           </motion.h1>
 
           <motion.p className='igm__description' variants={itemVariants}>
-            At Baydar & Baydar, we embrace the values of Istituto Grandi Marchi: a respect for
-            regional authenticity, family stewardship, and long-term dedication to Italian wine
-            culture.
+            <WordRevealText
+              text='At Baydar & Baydar, we embrace the values of Istituto Grandi Marchi: a respect for regional authenticity, family stewardship, and long-term dedication to Italian wine culture.'
+              reveal
+            />
           </motion.p>
 
           <motion.div className='igm__logo-container' variants={logoVariants}>
@@ -86,7 +91,9 @@ export const IGM = ({ className = '', containerId = 'igm-container' }: IGMProps)
             </a>
           </motion.div>
 
-          <motion.div className='igm__divider igm__divider--bottom' variants={itemVariants} />
+          <motion.div className='igm__divider' variants={itemVariants}>
+            <GlowingDivider />
+          </motion.div>
         </motion.div>
       </Container>
     </div>

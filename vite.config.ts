@@ -106,8 +106,6 @@ export default defineConfig(({ mode }) => {
         '@utils': resolve(__dirname, './src/utils'),
         '@styles': resolve(__dirname, './src/styles'),
         '@animations': resolve(__dirname, './src/animations'),
-        '@store': resolve(__dirname, './src/store'),
-        '@lib': resolve(__dirname, './src/lib'),
         '@config': resolve(__dirname, './src/config'),
         '@router': resolve(__dirname, './src/router'),
         '@assets': resolve(__dirname, './src/assets'),

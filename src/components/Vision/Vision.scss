@@ -2,318 +2,162 @@
 @import "../../styles/utils/text-effects";
 
 .vision {
+  @include page-image-backdrop;
   @extend %background-section;
-  @extend %no-overlay;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  position: relative;
+  display: block;
+  min-height: auto;
+  overflow: hidden;
+  color: var(--white);
+  background-color: var(--primary-dark);
 
-  @media (max-width: 1024px) {
-    min-height: auto;
-    align-items: flex-start;
-    padding: 2rem 0;
+  &::before {
+    z-index: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.62) 0%,
+      rgba(0, 0, 0, 0.48) 45%,
+      rgba(0, 0, 0, 0.68) 100%
+    );
   }
 
   &__container {
+    position: relative;
+    z-index: 2;
     width: 100%;
   }
 
   &__content {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 80vh;
-    padding: 2rem 0;
-
-    @media (max-width: 1024px) {
-      min-height: auto;
-      padding: 1rem 0;
-    }
-  }
-
-  &__card-container {
     width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 1rem;
-
-    @media (max-width: 1024px) {
-      padding: 0 0.75rem;
-      max-width: 100%;
-      box-sizing: border-box;
-    }
-  }
-
-  &__mission-card {
-    max-width: 800px;
-    width: 100%;
-    margin: 0 auto;
-    transform-origin: center;
-
-    @media (max-width: 1024px) {
-      max-width: 100%;
-    }
-  }
-
-  &__card {
-    border-radius: 1rem;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-    padding: 3rem;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background-color: rgba(255, 255, 255, 0.75);
-    backdrop-filter: blur(1px);
-    transform-origin: center;
-
-    @media (max-width: 1024px) {
-      padding: 1.5rem;
-      border-radius: 0.75rem;
-      box-sizing: border-box;
-      width: 100%;
-    }
-  }
-
-  &__card-section {
-    max-width: 56rem;
-    margin: 0 auto;
-    padding: 2.5rem;
-    font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-    color: #0a2e0a;
-
-    @media (max-width: 1024px) {
-      max-width: 100%;
-      padding: 1.5rem;
-    }
-  }
-
-  &__header {
-    margin-bottom: 3rem;
-
-    @media (max-width: 1024px) {
-      margin-bottom: 2rem;
-    }
-  }
-
-  &__title {
-    font-size: 58px;
-    font-weight: 700;
-    margin-bottom: 2.5rem;
-    letter-spacing: -0.025em;
-    color: #051905;
-    font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-
-    @media (max-width: 1024px) {
-      margin-bottom: 1.5rem;
-    }
-  }
-
-  &__title-text {
-    position: relative;
-    display: inline;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-    border-bottom: 2px solid transparent;
-    padding-bottom: 2px;
-    opacity: 0.8;
-
-    &::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(to right, #ffe19b, white, #ffe19b);
-      animation: pulse 2s infinite;
-      pointer-events: none;
-      transform-origin: center;
-      z-index: 1;
-    }
-  }
-
-  &__title-underline {
-    display: none;
   }
 
   &__intro {
-    margin-bottom: 2rem;
-    font-size: 19px;
-    line-height: 1.7;
-    color: rgba(5, 25, 5, 0.85);
-    font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    display: flex;
+    min-height: min(78svh, 900px);
+    flex-direction: column;
+    justify-content: center;
+    padding-block: var(--page-block-gutter);
+  }
 
-    @media (max-width: 1024px) {
-      margin-bottom: 1.5rem;
-    }
+  &__eyebrow {
+    margin: 0 0 var(--spacing-md);
+    color: var(--secondary-color);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.16em;
+    line-height: var(--line-height-normal);
+    text-transform: uppercase;
+  }
+
+  &__title {
+    @include editorial-title-motion;
+    max-width: 13ch;
+    margin: 0;
+    color: var(--white);
+    font-family: var(--font-family-primary);
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: var(--font-weight-semibold);
+    line-height: 0.98;
+  }
+
+  &__intro-text {
+    max-width: 62ch;
+    margin: var(--spacing-xl) 0 0;
+    color: var(--white);
+    font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+    line-height: var(--line-height-relaxed);
 
     strong {
-      font-weight: 700;
+      font-weight: var(--font-weight-semibold);
     }
   }
 
-  &__sections {
+  &__chapter {
     display: flex;
+    min-height: clamp(26rem, 65svh, 700px);
     flex-direction: column;
-    gap: 2rem;
-    margin-top: 3rem;
+    align-items: flex-start;
+    justify-content: center;
+    padding-block: var(--page-block-gutter);
 
-    @media (max-width: 1024px) {
-      gap: 1.5rem;
-      margin-top: 2rem;
+    &--right {
+      align-items: flex-end;
     }
   }
 
-  &__sections-row {
-    display: flex;
-    flex-direction: row;
-    gap: 1.5rem;
-
-    @media (max-width: 1024px) {
-      flex-direction: column;
-      gap: 1rem;
-    }
+  &__chapter-divider,
+  &__signature-divider {
+    width: 100%;
+    margin-bottom: clamp(2.5rem, 5vh, 4rem);
   }
 
-  &__section {
-    transition:
-      opacity 0.7s ease,
-      transform 0.7s ease;
-    transform-origin: center;
-
-    &--half {
-      flex: 1;
-    }
+  &__chapter-copy {
+    width: 100%;
+    max-width: 68ch;
   }
 
-  &__section-title {
-    font-size: 29px;
-    font-weight: 600;
-    margin-bottom: 0.75rem;
-    color: #051905;
-    font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-
-    @media (max-width: 1024px) {
-      margin-bottom: 0.5rem;
-    }
+  &__chapter-title {
+    @include editorial-title-motion;
+    max-width: 20ch;
+    margin: 0 0 var(--spacing-md);
+    color: var(--secondary-color);
+    font-family: var(--font-family-primary);
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.02;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
   }
 
-  &__section-title-text {
-    position: relative;
-    display: inline;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-    border-bottom: 2px solid transparent;
-    padding-bottom: 2px;
-    opacity: 0.8;
-
-    &::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(to right, #ffe19b, white, #ffe19b);
-      animation: pulse 2s infinite;
-      pointer-events: none;
-      transform-origin: center;
-      z-index: 1;
-    }
-  }
-
-  &__section-title-underline {
-    display: none;
-  }
-
-  &__section-text {
-    margin-bottom: 0;
-    color: rgba(5, 25, 5, 0.85);
-    line-height: 1.7;
-    font-size: 19px;
-    font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-
-    em {
-      font-style: italic;
-    }
+  &__chapter-text {
+    max-width: 68ch;
+    margin: 0;
+    color: var(--white);
+    font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+    line-height: var(--line-height-relaxed);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
   }
 
   &__signature {
+    display: flex;
+    min-height: 18rem;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-end;
+    padding-block: var(--page-block-gutter);
     text-align: right;
-    margin-top: 4rem;
-
-    @media (max-width: 1024px) {
-      margin-top: 2.5rem;
-    }
-  }
-
-  &__signature-content {
-    display: inline-block;
-    position: relative;
   }
 
   &__signature-name {
-    font-size: 29px;
-    font-weight: 600;
-    position: relative;
-    color: #051905;
-    margin-bottom: 0.5rem;
-    font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-    opacity: 0.8;
-    white-space: nowrap;
+    margin: 0 0 var(--spacing-xs);
+    color: var(--secondary-color);
+    font-family: var(--font-family-primary);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: var(--font-weight-semibold);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
   }
 
   &__signature-title {
-    font-size: 22px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 1rem;
     font-style: italic;
-    color: rgba(5, 25, 5, 0.75);
-    margin-bottom: 0;
-    font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   }
 
-  &__image-attribution {
-    position: absolute;
-    right: var(--spacing-md);
-    bottom: 0;
-    z-index: 3;
-    max-width: min(520px, calc(100% - 2rem));
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.35rem 0.6rem;
-    text-align: right;
-    pointer-events: none;
-    @include small-text;
-    font-size: 0.65rem;
-    line-height: 1.35;
-    color: var(--secondary-color);
-    font-weight: 600;
-    opacity: 1;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
-
-    @include tablet-up {
-      right: var(--spacing-lg);
-      bottom: 0;
-      font-size: 0.7rem;
+  @media (max-width: 767px) {
+    &__intro {
+      min-height: 75svh;
     }
 
-    span {
-      display: inline-block;
-      white-space: nowrap;
+    &__chapter {
+      min-height: auto;
+      padding-block: var(--page-block-gutter);
+    }
+
+    &__chapter--right {
+      align-items: stretch;
+    }
+
+    &__signature {
+      min-height: 14rem;
     }
   }
-
-  @keyframes pulse {
-    0%,
-    100% {
-      opacity: 1;
-      transform: scaleY(1);
-      box-shadow: 0 0 15px 3px rgba(255, 225, 155, 0.6);
-    }
-    50% {
-      opacity: 0.2;
-      transform: scaleY(0.8);
-      box-shadow: 0 0 25px 5px rgba(255, 225, 155, 0.9);
-    }
-  }
-
 }
