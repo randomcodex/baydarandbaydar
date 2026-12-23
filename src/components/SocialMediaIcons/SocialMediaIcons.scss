@@ -22,18 +22,28 @@
       width: 25px;
       height: 25px;
 
+      @include below-lg {
+        width: 28px;
+        height: 28px;
+      }
+
       @include mobile-only {
-        width: 16px;
-        height: 16px;
+        width: 22px;
+        height: 22px;
       }
     }
     &--small img {
       width: 16px;
       height: 16px;
 
+      @include below-lg {
+        width: 20px;
+        height: 20px;
+      }
+
       @include mobile-only {
-        width: 14px;
-        height: 14px;
+        width: 18px;
+        height: 18px;
       }
     }
 
@@ -41,9 +51,14 @@
       width: 22px;
       height: 22px;
 
+      @include below-lg {
+        width: 28px;
+        height: 28px;
+      }
+
       @include mobile-only {
-        width: 20px;
-        height: 20px;
+        width: 24px;
+        height: 24px;
       }
     }
     &:hover {

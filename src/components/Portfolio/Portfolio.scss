@@ -258,6 +258,23 @@
   max-width: 720px;
 }
 
+@media (max-width: 1023px) {
+  .portfolio__contact {
+    padding-block: var(--spacing-md);
+    padding-bottom: var(--spacing-xm);
+  }
+
+  .portfolio__contact-title {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    line-height: 1.15;
+  }
+
+  .portfolio__contact-description {
+    margin: var(--spacing-xs) 0 var(--spacing-sm);
+    line-height: var(--line-height-normal);
+  }
+}
+
 @media (max-width: 639px) {
   .portfolio__panel {
     min-height: min(76svh, 720px);

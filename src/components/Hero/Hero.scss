@@ -9,6 +9,11 @@
   min-height: calc(100vh - 70px);
   min-height: calc(100svh - 70px);
 
+  @include below-lg {
+    min-height: calc(100vh - 60px);
+    min-height: calc(100svh - 60px);
+  }
+
   &::before {
     background: linear-gradient(135deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.2) 55%, rgba(0, 0, 0, 0.3) 100%);
   }
