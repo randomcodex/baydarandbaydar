@@ -6,12 +6,30 @@
   @extend %background-section;
   @extend %overlay-gradient;
   overflow: hidden;
-  min-height: calc(100vh - 70px);
-  min-height: calc(100svh - 70px);
+  min-height: calc(100vh - var(--navbar-height));
+  min-height: calc(100svh - var(--navbar-height));
 
   @include below-lg {
-    min-height: calc(100vh - 60px);
-    min-height: calc(100svh - 60px);
+    flex: 1;
+  }
+
+  &__background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: none;
+    background-position: center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  @media (max-width: 1023px) {
+    background-image: none !important;
+
+    .hero__background {
+      display: block;
+    }
   }
 
   &::before {

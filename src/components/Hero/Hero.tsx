@@ -35,6 +35,7 @@ export const Hero = ({
   action,
 }: HeroProps) => {
   const [resolvedBg, setResolvedBg] = useState(backgroundPlaceholder || backgroundImage)
+  const backgroundLayerId = `${containerId}-background`
   const reducedMotion = useReducedMotion() ?? false
   const revealVariants = useMemo(() => getHeroRevealVariants(reducedMotion), [reducedMotion])
   const { container, item, words, word } = revealVariants
@@ -75,12 +76,14 @@ export const Hero = ({
   useBackgroundImage({
     backgroundImage: resolvedBg,
     containerId,
+    parallaxLayerId: backgroundLayerId,
     backgroundAttachment: 'parallax',
     parallaxSpeed: 0.2,
   })
 
   return (
     <section id={containerId} className='hero'>
+      <div id={backgroundLayerId} className='hero__background' aria-hidden='true' />
       <Container className='hero__content'>
         <motion.div
           className='hero__text'

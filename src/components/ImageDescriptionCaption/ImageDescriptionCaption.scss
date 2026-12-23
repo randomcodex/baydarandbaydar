@@ -39,4 +39,22 @@
     content: "·";
     margin-left: 0.25rem;
   }
+
+  @media (max-width: 1023px) {
+    left: var(--page-gutter);
+    max-width: none;
+    min-height: 0;
+    flex-wrap: nowrap;
+    gap: 0;
+    font-size: clamp(0.375rem, 1.5vw, 0.65rem);
+    line-height: 1.2;
+    white-space: nowrap;
+
+    span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
 }

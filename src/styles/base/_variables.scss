@@ -123,6 +123,8 @@
   --page-gutter: clamp(var(--spacing-2xl), 6vw, var(--spacing-5xl));
   --page-block-gutter: clamp(var(--spacing-xl), 4vh, var(--spacing-3xl));
   --max-content-width: var(--container-2xl);
+  --navbar-height: clamp(60px, 8vh, 70px);
+  --navbar-height: clamp(60px, 8dvh, 70px);
 
   --transition-fast: 150ms ease;
   --transition-normal: 250ms ease;

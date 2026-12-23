@@ -9,11 +9,12 @@
 .main-content {
   flex: 1;
   width: 100%;
-  padding-top: 60px;
+  padding-top: var(--navbar-height);
   background-color: var(--primary-color);
   color: var(--secondary-color);
 
-  @include tablet-up {
-    padding-top: 70px;
+  @media (max-width: 1023px) {
+    display: flex;
+    flex-direction: column;
   }
 }

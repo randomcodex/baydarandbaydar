@@ -32,7 +32,7 @@
   z-index: var(--z-fixed);
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
-  height: 70px;
+  height: var(--navbar-height);
   background: var(--primary-dark);
   border-bottom: 1px solid var(--primary-color);
   display: flex;
@@ -60,10 +60,6 @@
     position: fixed !important;
     -webkit-overflow-scrolling: auto;
   }
-  @include tablet-up {
-    height: 70px;
-  }
-
   &__social {
     position: absolute;
     right: calc(var(--spacing-xl) + 50px);
