@@ -97,7 +97,7 @@ export const portfolioProducers: PortfolioProducer[] = [
       },
     ],
     signatureWine: {
-      eyebrow: 'Vernaccia di Oristano DOC Riserva',
+      eyebrow: 'Antico Gregori 1991',
       heading: 'Antico Gregori, shaped by time',
       text: 'Made only in exceptional vintages, the 1991 Antico Gregori is a 100% Vernaccia Riserva from the Lower Tirso Valley. After around 33 years of oxidative refinement, it was finished with small quantities of very old Vernaccia, including wine dating to 1975—a singular expression of Contini’s historic cellar and Sardinian wine culture.',
       backgroundImage: '/assets/images/portfolio/producers/contini/stories/flor.webp',
@@ -151,7 +151,7 @@ export const portfolioProducers: PortfolioProducer[] = [
       },
     ],
     signatureWine: {
-      eyebrow: 'Signature Expression',
+      eyebrow: 'Wildbacher IGT',
       heading: 'Wildbacher, reimagined',
       text: 'Wildbacher’s naturally restless character becomes more generous in the mild hills of Col Sandago. Tended by hand and developed through patient élevage, it appears in expressive forms—from Metodo Classico and fresh Brut Rosé to the time-led, oak-aged IGT and the concentrated Dagoberthus.',
       backgroundImage: '/assets/images/portfolio/producers/colsandago/stories/vines.webp',
@@ -206,7 +206,7 @@ export const portfolioProducers: PortfolioProducer[] = [
       },
     ],
     signatureWine: {
-      eyebrow: 'Signature Wine',
+      eyebrow: 'Montevetrano',
       heading: 'Montevetrano, named for the castle',
       text: 'The estate’s namesake wine grew from a spirit of friendship and experimentation into Montevetrano’s defining expression. Its first vintage brought Cabernet Sauvignon and Aglianico together, connecting an international grape with the character of the surrounding Campanian landscape.',
       backgroundImage: '/assets/images/portfolio/producers/montevetrano/stories/vendemmia.webp',
@@ -261,7 +261,7 @@ export const portfolioProducers: PortfolioProducer[] = [
       },
     ],
     signatureWine: {
-      eyebrow: 'Signature Expressions',
+      eyebrow: 'Naturalis Historia Taurasi DOCG Riserva',
       heading: 'The soul of Aglianico and Taurasi',
       text: 'In Taurasi DOCG, 100% Aglianico achieves monumental depth and longevity. From the austere, high-altitude mountain elegance of Radici to the opulent, old-vine volcanic richness of Naturalis Historia, Mastroberardino’s flagship reds capture two distinct expressions of southern Italy’s noblest grape.',
       backgroundImage:
