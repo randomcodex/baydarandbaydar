@@ -1,10 +1,17 @@
 import { BrowserRouter } from 'react-router-dom'
 import { Router } from './router'
-import { Suspense } from 'react'
+import { Suspense, useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import { ErrorBoundary } from './components'
 
 function AppContent() {
   console.log('🏠 AppContent rendering...')
+  const location = useLocation()
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [location.pathname, location.key])
+
   return (
     <div className='app'>
       <Router />

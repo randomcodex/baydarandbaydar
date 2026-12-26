@@ -258,6 +258,17 @@
   max-width: 720px;
 }
 
+.portfolio__contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xl);
+}
+
+.portfolio__approach-link {
+  margin-bottom: 0;
+}
+
 @media (max-width: 1023px) {
   .portfolio__contact {
     padding-block: var(--spacing-md);

@@ -51,6 +51,7 @@ export const portfolioCopy = {
   contactTitle: 'A conversation about wine',
   contactDescription: 'Whether you make wine or choose and serve it, we welcome a conversation.',
   contactLink: 'Get in touch',
+  approachLink: 'Our Approach',
 }
 
 // Each producer has an identity panel, flexible story panels, and a signature-wine panel.

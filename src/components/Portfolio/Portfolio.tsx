@@ -10,6 +10,7 @@ import { ImageDescriptionCaption } from '@components/ImageDescriptionCaption'
 import { useBackgroundImage } from '@hooks/useBackgroundImage'
 import { useMemo, useState, type ReactNode } from 'react'
 import { motion, useReducedMotion, type Variants } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import {
   portfolioCopy,
   portfolioProducers,
@@ -351,14 +352,19 @@ export const Portfolio = () => {
               {portfolioCopy.contactTitle}
             </h2>
             <p className='portfolio__contact-description'>{portfolioCopy.contactDescription}</p>
-            <a
-              className='portfolio__contact-link'
-              href={env.COMPANY_WHATSAPP_URL}
-              target='_blank'
-              rel='noopener noreferrer'
-            >
-              {portfolioCopy.contactLink}
-            </a>
+            <div className='portfolio__contact-actions'>
+              <a
+                className='portfolio__contact-link'
+                href={env.COMPANY_WHATSAPP_URL}
+                target='_blank'
+                rel='noopener noreferrer'
+              >
+                {portfolioCopy.contactLink}
+              </a>
+              <Link className='portfolio__contact-link portfolio__approach-link' to='/vision'>
+                {portfolioCopy.approachLink}
+              </Link>
+            </div>
           </div>
         </Container>
       </section>
