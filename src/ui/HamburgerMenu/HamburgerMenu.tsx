@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useLayoutEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation, NavLink } from 'react-router-dom';
@@ -13,9 +13,11 @@ interface MenuItem {
 
 export interface HamburgerMenuProps {
   menuItems?: MenuItem[];
+  onOpenChange?: (isOpen: boolean) => void;
 }
 
 const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ 
+  onOpenChange,
   menuItems = [
     { label: 'Estates', to: '/portfolio' },
     { label: 'Our Approach', to: '/vision' },
@@ -25,6 +27,7 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const menuOverlayRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const previousLocationRef = useRef(location.pathname);
 
@@ -37,13 +40,15 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
     } else {
       setIsOpen(true);
       setIsClosing(false);
+      onOpenChange?.(true);
     }
   };
 
-  const closeMenu = () => {
+  const closeMenu = useCallback(() => {
     setIsOpen(false);
     setIsClosing(false);
-  };
+    onOpenChange?.(false);
+  }, [onOpenChange]);
 
   useEffect(() => {
     const currentPath = location.pathname;
@@ -65,7 +70,7 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
     }
     
     previousLocationRef.current = currentPath;
-  }, [location.pathname, isOpen]);
+  }, [location.pathname, isOpen, closeMenu]);
 
   useEffect(() => {
     const handleCurrentPageClick = (event: MouseEvent) => {
@@ -96,7 +101,7 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
     return () => {
       document.removeEventListener('click', handleCurrentPageClick);
     };
-  }, [isOpen, location.pathname]);
+  }, [isOpen, location.pathname, closeMenu]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -119,6 +124,31 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
     return () => {
       document.removeEventListener('click', handleClickOutside);
     };
+  }, [isOpen, closeMenu]);
+
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+
+    const navbar = document.querySelector<HTMLElement>('.navbar');
+    const overlay = menuOverlayRef.current;
+    if (!navbar || !overlay) return;
+
+    const updateMenuPosition = () => {
+      const navbarBottom = Math.max(0, navbar.getBoundingClientRect().bottom);
+      overlay.style.setProperty('--mobile-menu-top', `${navbarBottom}px`);
+    };
+
+    const visualViewport = window.visualViewport;
+    updateMenuPosition();
+    window.addEventListener('resize', updateMenuPosition);
+    visualViewport?.addEventListener('resize', updateMenuPosition);
+    visualViewport?.addEventListener('scroll', updateMenuPosition);
+
+    return () => {
+      window.removeEventListener('resize', updateMenuPosition);
+      visualViewport?.removeEventListener('resize', updateMenuPosition);
+      visualViewport?.removeEventListener('scroll', updateMenuPosition);
+    };
   }, [isOpen]);
 
   const navLinks = menuItems;
@@ -127,7 +157,7 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
     return createPortal(
       <AnimatePresence mode="wait">
         {isOpen && (
-          <div className="mobile-menu-overlay">
+          <div className="mobile-menu-overlay" ref={menuOverlayRef}>
             <div className="mobile-menu-container">
               <motion.div
                 className={`mobile-menu-content ${isClosing ? 'closing' : ''}`}
